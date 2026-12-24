@@ -9,6 +9,6 @@ export function ExamRow({ name, date, today, color, progress }) {
     <div class="exam-row">
       <div><span>${name}</span><b>${away === 0 ? 'Today' : away === 1 ? 'Tomorrow' : `In ${away} days`}</b></div>
       <div><small>${toDate(date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</small><small>${total ? `${done} of ${total} done` : 'No sessions'}</small></div>
-      <i><i style=${{ width: `${total ? (100 * done) / total : 0}%`, background: (COLORS[color] ?? COLORS.slate)[1] }}></i></i>
+      <i><i style=${{ width: `${total ? (100 * done) / total : 0}%`, background: `var(--${COLORS[color] ? color : 'slate'}-bar, ${(COLORS[color] ?? COLORS.slate)[1]})` }}></i></i>
     </div>`;
 }
