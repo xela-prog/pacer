@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --page: #f6f6f7;
+  --surface: #fff;
+  --side: #fff;
+  --raised: #fff;
+  --field: #fff;
+  --top: #fff;
+  --ink: #1b1e27;
+  --soft: #5b606e;
+  --faint: #6b7080;
+  --line: #e6e7ea;
+  --border: #c9ccd3;
+  --fill: #1b1e27;
+  --on-fill: #fff;
+  --on-fill-soft: #d5d7de;
+  --hover: rgba(27, 30, 39, 0.06);
+  --wash: #f3f4f5;
+  --active: #e9eaed;
+  --track: #f6f6f7;
+  --empty: #eeeff1;
+  --block: #e3e5e9;
+  --work: #dfe1e6;
+  --note: #3f4350;
+  --note-2: #4b5060;
+  --chip: #eeeff2;
+  --dim: #6b7080;
+  --scrim: rgba(27, 30, 39, 0.4);
+  --shadow: rgba(27, 30, 39, 0.16);
+  --toast: #1b1e27;
+  --on-toast: #fff;
+  --knob: #fff;
+  --danger: #b42318;
+  --danger-strong: #7a271a;
+  --danger-fill: #b42318;
+  --on-danger: #fff;
+  --danger-bg: #fef3f2;
+  --danger-border: #f0b4ae;
+  --danger-hold: #fbdcd9;
+  --warn-bg: #fdf3e1;
+  --warn-text: #6b4a0b;
+  --good: #1d6b45;
+  --heat-all: #1d6b45;
+  --heat-some: #93cfa7;
+  --plum-bg: #f0e7f2;
+  --plum: #5e3a6b;
+  --amber-bg: #fbeeda;
+  --amber: #73430a;
+  --teal-bg: #dcf0ea;
+  --teal: #14594a;
+  --rose-bg: #f7e6e9;
+  --rose: #7c3545;
+  --olive-bg: #eef0dc;
+  --olive: #4f5919;
+  --slate-bg: #e6eaef;
+  --slate: #3d4a5c;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #262624;
+  --surface: #2f2f2d;
+  --side: #1f1e1d;
+  --raised: #373734;
+  --field: transparent;
+  --top: #3e3e3a;
+  --ink: #e8e6de;
+  --soft: #c0bdb3;
+  --faint: #aeaba1;
+  --line: #3f3f3b;
+  --border: #56554f;
+  --fill: #d1cfc6;
+  --on-fill: #1f1e1d;
+  --on-fill-soft: #3d3c38;
+  --hover: rgba(232, 230, 222, 0.08);
+  --wash: #383835;
+  --active: #3d3d39;
+  --track: #262624;
+  --empty: #3b3b37;
+  --block: #43433f;
+  --work: #4a4a45;
+  --note: #cbc8be;
+  --note-2: #c3c0b6;
+  --chip: #42423e;
+  --dim: #aeaba1;
+  --scrim: rgba(10, 10, 9, 0.6);
+  --shadow: rgba(0, 0, 0, 0.4);
+  --toast: #45453f;
+  --on-toast: #e8e6de;
+  --knob: #fff;
+  --danger: #e0958e;
+  --danger-strong: #e3aca6;
+  --danger-fill: #9c4a43;
+  --on-danger: #f6eceb;
+  --danger-bg: #322527;
+  --danger-border: #6e433f;
+  --danger-hold: #55322f;
+  --warn-bg: #3b3428;
+  --warn-text: #d8c08f;
+  --good: #86bb9d;
+  --heat-all: #6a9c80;
+  --heat-some: #3f5e4d;
+  --plum-bg: #4d3560;
+  --plum: #eddafa;
+  --amber-bg: #584119;
+  --amber: #fbe0a6;
+  --teal-bg: #17504a;
+  --teal: #bdf0e4;
+  --rose-bg: #622c3e;
+  --rose: #fdd3dc;
+  --olive-bg: #3f4d1c;
+  --olive: #e3efac;
+  --slate-bg: #27466b;
+  --slate: #d2e4fd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; color: var(--ink); background: var(--surface); }
+a { color: var(--ink); }
+button { cursor: pointer; }
+button:disabled { cursor: progress; opacity: 0.6; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* the theme switch: the new theme pours over the old one (see lib/theme.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-theme="dark"] :is(.brand, .logo) img { filter: invert(0.88); }
+::placeholder { color: var(--faint); opacity: 1; }
