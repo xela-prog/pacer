@@ -34,7 +34,7 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
 
   const rows = [
     ...mine.map(session => ({
-      key: session.key, at: session.start, title: session.title, note: `${clock(session.start)} · ${note(session)}`,
+      key: session.key, at: session.start, title: session.title, note: html`<b class="narrow-only">${clock(session.start)} · </b>${note(session)}`,
       state: session.done ? 'done' : isActive(session) ? 'running' : !active && session === next ? 'next' : 'later',
       clock: countdown(studying.left), onShow: studying.show, onStart: () => studying.start(session)
     })),
@@ -67,7 +67,7 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
   return html`
     <header class="page-head">
       <h1>${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</h1>
-      <${Button} secondary small class="desktop-only" onClick=${addTest}>Add a test or exam<//>
+      <${Button} secondary small class="desktop-only" onClick=${addTest}>Add a test or quiz<//>
     </header>
     ${notice && html`<${Notice} ...${notice} />`}
     ${!data.courses.length ? html`<p class="note">Your planner is empty. <a href="#courses">Add a course</a> to get a plan.</p>`
@@ -89,7 +89,7 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
           const busy = !list.length && (off ? 'Day off' : work[0]?.title);
           return html`
             <div class="week-day">
-              <h3 class=${day === now ? 'today' : ''} aria-current=${day === now ? 'date' : undefined}><span>${DAY_NAMES[i].slice(0, 3)} ${toDate(day).getDate()}</span></h3>
+              <h3 class=${day === now ? 'today' : ''} aria-current=${day === now ? 'date' : undefined}><span>${DAY_NAMES[i].slice(0, 3)} ${toDate(day).getDate()}${day === now && html`<b class="wide-only"> · today</b>`}</span></h3>
               <div><div class="snap">
                 ${list.map(item => html`<${Tile} item=${item} />`)}
                 ${busy && html`<div class="busy">${busy}</div>`}

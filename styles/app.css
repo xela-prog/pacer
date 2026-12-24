@@ -165,6 +165,33 @@
   .dash-bottom .snap.rows, .dash-bottom .snap.exams { height: auto; overflow: visible; }
 }
 
+/* wide screens: the dashboard as drawn in the design. Narrower screens keep their own layout. */
+.wide-only { display: none; font-weight: inherit; }
+.narrow-only { font-weight: inherit; }
+@media (min-width: 1101px) {
+  .wide-only { display: inline; }
+  .narrow-only { display: none; }
+  .dashboard-page .panel { padding: 12px 16px; }
+  .week-panel, .exams-panel { gap: 8px; }
+  .week-panel .week-nav .icon-button { width: 32px; height: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); }
+  .week-panel .week-title { min-width: 0; height: 24px; padding: 0; font: 500 20px/24px 'Space Grotesk', sans-serif; }
+  .week-day + .week-day { border-left: 0; padding-left: 0; }
+  .week-day h3 span { padding: 0; margin: 0; }
+  .week-day h3.today span { background: none; color: inherit; }
+  .dashboard-page .dash-bottom { flex: 0 1 328px; height: auto; min-height: 266px; }
+  .dash-bottom { --row: clamp(40px, calc((100vh - 398px) / 4), 52px); }
+  .today-panel { gap: 0; }
+  .today-panel h2 { margin-bottom: 16px; }
+  .today-panel > h2 ~ div:not(.fill) { margin-top: 8px; }
+  .session-row { height: var(--row); }
+  .snap.rows { height: max(var(--row), round(down, 100%, var(--row))); }
+  .exams-panel h2 { margin-bottom: 8px; }
+  .dashboard-page > header .button { height: 36px; padding: 0 16px; }
+  .session-row .button { height: 32px; min-width: 72px; padding: 0 20px; }
+  .today-panel > div:not(.fill) .button { height: 32px; padding: 0 12px; }
+  .snap.exams { height: max(56px, calc(round(down, calc(100% + 8px), 64px) - 8px)); gap: 8px; }
+}
+
 .account-menu button[role^="menuitem"] { gap: 12px; }
 .phone-only { display: none; font-weight: 400; }
 .field input:disabled { background: var(--wash); color: var(--soft); }
