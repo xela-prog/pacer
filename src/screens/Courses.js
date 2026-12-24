@@ -10,13 +10,15 @@ export function Courses({ data, change }) {
   const levelName = Object.fromEntries(LEVELS);
   const of = (table, course) => data[table].filter(row => row.course_id === course.id);
 
-  const newTopic = (courseId, name) => ({ id: newId(), course_id: courseId, name, level: 'shaky' });
+  // the planner spaces a lesson from this date; "order" keeps a typed list in the same order
+  const newTopic = (courseId, name, order = 0) =>
+    ({ id: newId(), course_id: courseId, name, level: 'shaky', created_at: new Date(Date.now() + order).toISOString() });
 
   function addCourse({ name, topics }) {
     const course = { id: newId(), name, color: nextColor(data.courses) };
     change([
       insertRows('courses', course),
-      insertRows('topics', topics.map(topic => newTopic(course.id, topic)))
+      insertRows('topics', topics.map((topic, order) => newTopic(course.id, topic, order)))
     ], `${name} added`);
   }
 

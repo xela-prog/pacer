@@ -95,3 +95,15 @@ test('consistency counts done against planned', () => {
   const result = consistency(data, today);
   assert.deepEqual([result.done, result.planned, result.streak, result.days.length], [1, 2, 1, 28]);
 });
+
+test('a lesson added late is spread over the time left, not crammed', () => {
+  const lesson = (id, added) => ({ id, course_id: 'c', name: id, level: 'lost', created_at: added });
+  const data = {
+    profiles: [], day_exceptions: [], events: [], study_log: [], courses: [{ id: 'c', name: 'Database' }],
+    topics: [lesson('late', '2026-12-24T12:00:00Z')],
+    assessments: [{ id: 't', course_id: 'c', kind: 'exam', due_date: '2027-01-07', created_at: '2026-12-01T12:00:00Z' }]
+  };
+  const days = plan(data, '2026-12-24', 10).sessions.filter(s => s.topicId === 'late').map(s => s.date);
+  assert.strictEqual(days.length, 4);
+  assert.ok(days.at(-1) >= '2027-01-02', days.join());
+});

@@ -76,8 +76,15 @@ function jobsFor(data, settings, today) {
       const reviewed = done.filter(row => !row.topic_id && row.day >= addDays(test.due_date, -3)).length;
       add(null, 'Full review', REVIEW_MINUTES, [addDays(test.due_date, -1)], reviewed);
     }
-    topics.forEach((topic, position) => add(topic.id, topic.name, LEVEL[topic.level].min,
-      idealDays(anchor, test.due_date, topic.level, position), done.filter(row => row.topic_id === topic.id).length));
+    topics.forEach((topic, position) => {
+      // a lesson added later is spread out from the day it was added, not counted as already behind
+      let start = topic.created_at ? toISO(new Date(topic.created_at)) : anchor;
+      if (start > today) start = today;
+      if (start < anchor) start = anchor;
+      if (start >= test.due_date) start = addDays(test.due_date, -1);
+      add(topic.id, topic.name, LEVEL[topic.level].min,
+        idealDays(start, test.due_date, topic.level, position), done.filter(row => row.topic_id === topic.id).length);
+    });
   }
   return { jobs, progress };
 }
