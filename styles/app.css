@@ -86,11 +86,13 @@
 .day-button.on { border-color: var(--fill); background: var(--fill); color: var(--on-fill); }
 .day-button.on small { color: var(--on-fill-soft); }
 .day-button:disabled { cursor: not-allowed; opacity: 1; border-color: var(--line); background: var(--empty); color: var(--dim); }
-.choices { position: fixed; z-index: 5; width: 184px; display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); box-shadow: 0 8px 24px var(--shadow); }
+.choices { position: fixed; left: 0; top: 0; z-index: 5; width: max-content; min-width: 184px; max-width: calc(100vw - 16px); white-space: nowrap; display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); box-shadow: 0 8px 24px var(--shadow); }
 .choices button { min-height: 32px; padding: 8px 24px; border: 0; border-radius: 8px; background: var(--wash); color: var(--ink); text-align: left; font: 500 12px Inter, sans-serif; }
 .choices button.remove { color: var(--danger); }
 .choices button.warns { background: var(--warn-bg); }
 .choices small { display: block; margin-top: 4px; font: 400 11px/16px Inter, sans-serif; color: var(--warn-text); }
+.choices small.drop { display: flex; gap: 4px; margin-top: 0; color: var(--soft); }
+.choices small.drop span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
 
 /* the dashboard fits one screen; lists snap so nothing is ever cut in half */
 .dashboard-page { height: 100vh; min-height: 640px; gap: 12px; padding: 16px 24px; }

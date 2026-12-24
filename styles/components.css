@@ -99,3 +99,26 @@
 .legal p, .legal ul { margin: 0 0 8px; }
 .legal ul { padding-left: 20px; }
 .legal small { color: var(--soft); }
+
+/* readiness: the score, its graph and the what-if previews */
+.ready-score { display: flex; align-items: baseline; gap: 8px; color: var(--soft); font-size: 14px; }
+.ready-score strong { font: 500 48px/52px 'Space Grotesk', sans-serif; color: var(--ink); }
+.ready-graph { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
+.ready-graph text { fill: var(--soft); font: 400 11px Inter, sans-serif; }
+.ready-graph .grid { stroke: var(--line); }
+.ready-graph .planned { stroke: var(--heat-all); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ready-graph .cram { stroke: var(--faint); stroke-width: 2; stroke-dasharray: 5 5; stroke-linejoin: round; }
+.ready-key { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.ready-key div, .ready-key span { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ready-key i { width: 16px; border-top: 3px solid var(--heat-all); }
+.ready-key b { font-weight: 500; }
+.ready-key .cram { color: var(--soft); }
+.ready-key .cram i { border-top: 3px dashed var(--faint); }
+.ready-foot { font-size: 12px; line-height: 18px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 12px; }
+.ready-changes { padding: 4px 16px; border-radius: 12px; background: var(--wash); font-size: 14px; }
+.ready-changes > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.ready-changes > div > span:last-child { white-space: nowrap; color: var(--soft); }
+.ready-changes b { font-weight: 500; }
+.ready-changes .down { color: var(--danger); }
+.ready-changes .up { color: var(--heat-all); }
+.ready-link { padding: 0; border: 0; background: none; color: var(--ink); font: 500 12px/16px Inter, sans-serif; text-decoration: underline; text-underline-offset: 2px; }

@@ -23,14 +23,13 @@ export function AccountMenu({ username, email, logOut, openSettings }) {
           <div class="account-who"><span class="avatar large">${initial}</span><div><strong>${username}</strong><small>${email}</small></div></div>
           <hr />
           <button type="button" role="menuitem" onClick=${() => { setOpen(false); openSettings('study'); }}><${Icon} name="settings" size=${18} />Settings</button>
-          <button type="button" role="menuitem" onClick=${() => { setOpen(false); openSettings('account'); }}><${Icon} name="user" size=${18} />Account</button>
           <button type="button" role="menuitemcheckbox" aria-checked=${dark} onClick=${flipTheme}><${Icon} name=${dark ? 'sun' : 'moon'} size=${18} />${dark ? 'Light mode' : 'Dark mode'}</button>
           <button type="button" role="menuitem" onClick=${() => { setOpen(false); openLegal(); }}><${Icon} name="shield" size=${18} />Terms and privacy</button>
           <hr />
           <${HoldButton} role="menuitem" label="Hold to log out" holding="Keep holding…" onDone=${logOut} />
         <//>`}
       <button type="button" class="account-trigger" aria-haspopup="menu" aria-expanded=${open} onClick=${() => setOpen(!open)}>
-        <span class="avatar" aria-hidden="true">${initial}</span><span class="grow">${username}</span><span class="phone-only">Account</span><${Icon} name="down" />
+        <span class="avatar" aria-hidden="true">${initial}</span><span class="grow">${username}</span><span class="phone-only">Menu</span><${Icon} name="down" />
       </button>
     </div>`;
 }

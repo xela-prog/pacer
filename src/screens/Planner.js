@@ -5,9 +5,10 @@ import { createSync } from '../lib/sync.js';
 import { plan } from '../lib/planner.js';
 import { recordToday } from '../lib/log.js';
 import { today, nowHours } from '../lib/dates.js';
-import { updateRow } from '../lib/changes.js';
 import { useTimer } from '../lib/useTimer.js';
 import { mark } from '../lib/log.js';
+import { readiness, nextTests } from '../lib/readiness.js';
+import { applyChange, updateRow } from '../lib/changes.js';
 import { sessionSoon } from '../lib/prompts.js';
 import { notify } from '../lib/notify.js';
 import { sampleSteps } from '../lib/sample.js';
@@ -117,9 +118,20 @@ export function Planner({ userId, profile, email, logOut, saveProfile }) {
         steps.push(updateRow('topics', topic.id, { level }));
         undo.push(updateRow('topics', topic.id, { level: topic.level }));
       }
-      change(steps, `${session.title} done`, undo);
+      change(steps, doneMessage(session, steps), undo);
     }
     studying.clear();
+  }
+
+  // "Database readiness: 71% → 74%", so you see what your answer did
+  function doneMessage(session, steps) {
+    const test = nextTests(data, today()).find(item => item.course_id === session.courseId);
+    const after = applyChange(data, steps);
+    const was = test && readiness(data, schedule.sessions, test, today());
+    const is = test && readiness(after, plan(after, today(), nowHours()).sessions, test, today());
+    if (was == null || is == null) return `${session.title} done`;
+    const course = data.courses.find(item => item.id === session.courseId).name;
+    return `${course} readiness: ${was === is ? `${is}%` : `${was}% → ${is}%`}`;
   }
 
   const isNew = data && data.profiles[0]?.intro_done === false;

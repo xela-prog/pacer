@@ -12,10 +12,17 @@ import { WeekNav } from '../components/WeekNav.js';
 import { SessionRow } from '../components/SessionRow.js';
 import { ExamRow } from '../components/ExamRow.js';
 import { Button } from '../components/Button.js';
+import { ReadinessModal } from '../components/ReadinessModal.js';
+import { SkipModal } from '../components/SkipModal.js';
+import { readiness, readinessChanges } from '../lib/readiness.js';
+import { plan as makePlan } from '../lib/planner.js';
+import { applyChange } from '../lib/changes.js';
 
 export function Dashboard({ data, plan, change, studying, addTest }) {
   const [week, setWeek] = useState(() => weekStart(today()));
   const [undo, setUndo] = useState(null);      // set for a few seconds after "I can't make it"
+  const [skipping, setSkipping] = useState(false);   // the "Can't make it?" preview is open
+  const [readyFor, setReadyFor] = useState(null);    // the test whose readiness graph is open
   const now = today();
   const settings = settingsOf(data);
   const courseOf = id => data.courses.find(course => course.id === id);
@@ -44,10 +51,23 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
     }))
   ].sort((a, b) => a.at - b.at);
 
-  function cannot() {
+  // what cancelling the next session would do, worked out before anything is saved
+  function preview() {
     const { steps, undo: back } = mark(data, next, 'cancelled');
-    change(steps, `${next.title} moved to another day`);
-    setUndo(back);
+    const after = applyChange(data, steps);
+    const at = x => `${x.date} ${x.start}`;
+    const already = new Set(plan.sessions.filter(x => x.courseId === next.courseId && x.title === next.title).map(at));
+    const moved = makePlan(after, now, nowHours()).sessions
+      .find(x => x.courseId === next.courseId && x.title === next.title && !x.done && !already.has(at(x)));
+    const movedTo = moved && `${toDate(moved.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at ${clock(moved.start)}`;
+    return { steps, back, movedTo, changes: readinessChanges(data, after, now, nowHours()) };
+  }
+  const skip = skipping && next && !active ? preview() : null;
+
+  function cannot() {
+    change(skip.steps, skip.movedTo ? `${next.title} moved` : `${next.title} skipped`);
+    setUndo(skip.back);
+    setSkipping(false);
   }
 
   // one notice at a time: a finished test first, then a session about to start
@@ -62,6 +82,8 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
   const upcoming = data.assessments.filter(test => test.due_date >= now)
     .sort((a, b) => a.due_date.localeCompare(b.due_date));
   const days = weekBlocks(data, week);
+  const nameOf = test => testName(data, test).replace(/ exam$/, '');
+  const shownTest = upcoming.find(test => test.id === readyFor);
   const date = toDate(now);
 
   return html`
@@ -107,16 +129,19 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
         ${!active && (undo || next) && html`
           <div>${undo
             ? html`<${Button} secondary small onClick=${() => { change(undo, 'Undone'); setUndo(null); }}>Undo<//>`
-            : html`<${Button} secondary small onClick=${cannot}>I can't make it<//>`}</div>`}
+            : html`<${Button} secondary small onClick=${() => setSkipping(true)}>I can't make it<//>`}</div>`}
       <//>
       <${Panel} title="Upcoming exams" className="exams-panel">
         <div class="fill"><div class="snap exams">
-          ${upcoming.map(test => html`<${ExamRow} key=${test.id} name=${testName(data, test).replace(/ exam$/, '')} date=${test.due_date}
-            today=${now} color=${courseOf(test.course_id)?.color} progress=${plan.progress[test.id]} />`)}
+          ${upcoming.map(test => html`<${ExamRow} key=${test.id} name=${nameOf(test)} date=${test.due_date}
+            today=${now} color=${courseOf(test.course_id)?.color} progress=${plan.progress[test.id]}
+            ready=${test.due_date > now ? readiness(data, plan.sessions, test, now) : null} onReady=${() => setReadyFor(test.id)} />`)}
           ${!upcoming.length && html`<p class="note">No exams yet.</p>`}
         </div></div>
       <//>
-    </div>`;
+    </div>
+    ${skip && html`<${SkipModal} title=${next.title} movedTo=${skip.movedTo} changes=${skip.changes} onKeep=${() => setSkipping(false)} onMove=${cannot} />`}
+    ${shownTest && html`<${ReadinessModal} data=${data} sessions=${plan.sessions} test=${shownTest} name=${testName(data, shownTest)} today=${now} onClose=${() => setReadyFor(null)} />`}`;
 }
 
 // One block in the week overview.
