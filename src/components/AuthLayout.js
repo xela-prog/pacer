@@ -8,8 +8,7 @@ export function AuthLayout({ title, subtitle, step, children }) {
       <div class="logo"><img src="assets/logo.svg" alt="Pacer" width="40" height="40" /></div>
       <h1>${title}<span>${subtitle}</span></h1>
       ${step && html`
-        <div class="muted">Step ${step} of 2</div>
-        <div class="steps" aria-hidden="true">
+        <div class="steps" role="img" aria-label=${`Step ${step} of 2`}>
           <span class="on"></span><span class=${step === 2 ? 'on' : ''}></span>
         </div>`}
       ${children}

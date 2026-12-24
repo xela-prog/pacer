@@ -5,7 +5,7 @@
 .logo { display: flex; justify-content: center; }
 .auth h1 { margin: 16px 0 8px; text-align: center; font: 500 24px/1.4 'Space Grotesk', sans-serif; }
 .auth h1 span { display: block; color: var(--faint); }
-.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.steps { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .steps span { height: 4px; border-radius: 2px; background: var(--line); }
 .steps span.on { background: var(--fill); }
 .muted { text-align: center; font-size: 14px; color: var(--soft); }
@@ -84,7 +84,7 @@
 .day-menu button:focus { outline: none; }
 .field input:not(:disabled) { background: var(--field); }
 /* privacy and terms */
-.legal-links, .agree-read { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+.legal-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
 .agree { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; cursor: pointer; }
 .agree input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--fill); }
 /* both documents get the same box; only the text inside scrolls, with no scroll bar */

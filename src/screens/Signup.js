@@ -5,7 +5,6 @@ import { AuthLayout } from '../components/AuthLayout.js';
 import { Field } from '../components/Field.js';
 import { Button } from '../components/Button.js';
 import { ErrorMessage } from '../components/ErrorMessage.js';
-import { LegalLink } from '../components/LegalLink.js';
 
 export function Signup({ goLogin }) {
   const [step, setStep] = useState(1);
@@ -75,7 +74,6 @@ export function Signup({ goLogin }) {
           <input type="checkbox" checked=${form.agreed} onChange=${event => set('agreed')(event.target.checked)} />
           <span>I am 14 or older and I accept the terms and privacy policy</span>
         </label>
-        <div class="agree-read"><${LegalLink}>Read the terms and privacy policy<//></div>
         <${ErrorMessage} text=${errors.agreed || errors.form} />
         <${Button} type="submit" disabled=${busy}>Create account<//>
         <${Button} secondary onClick=${() => { setStep(1); setErrors({}); }}>Back<//>
