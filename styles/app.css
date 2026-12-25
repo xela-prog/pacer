@@ -290,10 +290,13 @@ button:not(:disabled):active, .button:active, .sidebar a:active { scale: 0.96; }
 :root[data-theme="dark"] .switch i { background: #d4d4d4; }
 :root[data-theme="dark"] .switch[aria-checked="true"] i { background: #252526; }
 
-/* dark mode: boxes are told apart by their colour, not by an outline. Rings that mean something
-   (error, keyboard focus, today in the date picker, a missed day, delete buttons) stay. */
-:root[data-theme="dark"] :where(.card, .panel, .calendar, .account-menu, .choices, .popover, .notice, .day-button, .button:not(.danger, .delete), .control:not([aria-invalid="true"]), .field input:not([aria-invalid="true"]), .field textarea:not([aria-invalid="true"]), .inline input, .toast button) { border-color: transparent; }
-:root[data-theme="dark"] :where(.field input) { background: var(--field); }
-:root[data-theme="dark"] .week-nav .icon-button { border-color: transparent; background: var(--field); }
-:root[data-theme="dark"] .day-button:disabled { border-color: transparent; background: var(--wash); }
-:root[data-theme="dark"] .sidebar { border-right-color: transparent; border-top-color: transparent; }
+/* boxes are told apart by their colour, not by an outline, in both themes. Rings that mean
+   something (error, keyboard focus, today in the date picker, a missed day, delete) stay. */
+:root:root :where(.card, .panel, .calendar, .account-menu, .choices, .popover, .notice, .day-button, .button:not(.danger, .delete), .control:not([aria-invalid="true"]), .field input:not([aria-invalid="true"]), .field textarea:not([aria-invalid="true"]), .inline input) { border-color: transparent; }
+:root:root :where(.field input) { background: var(--field); }
+:root:root .field input:disabled { background: var(--wash); }
+:root:root .week-nav .icon-button { border-color: transparent; background: var(--field); }
+:root:root .day-button:disabled { border-color: transparent; background: var(--wash); }
+:root:root .sidebar { border-right-color: transparent; border-top-color: transparent; }
+:root:not([data-theme="dark"]) .page-head :is(.button.secondary, .week-nav .icon-button) { background: var(--surface); }
+:root[data-theme="dark"] .toast button { border-color: transparent; }
