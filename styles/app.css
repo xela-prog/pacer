@@ -307,6 +307,6 @@ button:not(:disabled):active, .button:active, .sidebar a:active { scale: 0.96; }
 @media (max-width: 720px) {
   .week-panel .week-nav { width: 100%; }
   .week-panel .week-title { flex: 1; }
-  .account-trigger .avatar { margin: -2px 0; }
+  .account-trigger .avatar { margin: 0; }
 }
-@media (max-width: 720px) { .sidebar .account-trigger.account-trigger { gap: 4px; } .account-trigger .avatar { margin: -2px 0; } .account-trigger .phone-only { line-height: normal; } }
+@media (max-width: 720px) { .sidebar .account-trigger.account-trigger { gap: 4px; } .account-trigger .avatar { margin: 0; } .account-trigger .phone-only { line-height: normal; } }
