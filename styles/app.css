@@ -117,7 +117,7 @@
 /* in dark mode the tile text takes the course color too, so the tiles don't look gray */
 :root[data-theme="dark"] .tile:not(.test) :is(span, small) { color: var(--course-text, inherit); }
 /* in dark mode exams are outlined on a raised gray, not a near-white slab */
-:root[data-theme="dark"] :is(.tile.test, .event.test) { background: #313133; color: #fff; box-shadow: inset 0 0 0 1px #8b8b8b; }
+:root[data-theme="dark"] :is(.tile.test, .event.test) { background: #4a4a4e; color: #fff; }
 :root[data-theme="dark"] .tile.test small { color: #fff; }
 :root[data-theme="dark"] .busy { background: repeating-linear-gradient(135deg, #2d2d2d 0 8px, #282828 8px 16px); }
 .busy { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; white-space: normal; text-align: center; color: var(--note); background: repeating-linear-gradient(135deg, var(--active) 0 8px, var(--wash) 8px 16px); }
@@ -289,3 +289,11 @@ button:not(:disabled):active, .button:active, .sidebar a:active { scale: 0.96; }
 
 :root[data-theme="dark"] .switch i { background: #d4d4d4; }
 :root[data-theme="dark"] .switch[aria-checked="true"] i { background: #252526; }
+
+/* dark mode: boxes are told apart by their colour, not by an outline. Rings that mean something
+   (error, keyboard focus, today in the date picker, a missed day, delete buttons) stay. */
+:root[data-theme="dark"] :where(.card, .panel, .calendar, .account-menu, .choices, .popover, .notice, .day-button, .button:not(.danger, .delete), .control:not([aria-invalid="true"]), .field input:not([aria-invalid="true"]), .field textarea:not([aria-invalid="true"]), .inline input, .toast button) { border-color: transparent; }
+:root[data-theme="dark"] :where(.field input) { background: var(--field); }
+:root[data-theme="dark"] .week-nav .icon-button { border-color: transparent; background: var(--field); }
+:root[data-theme="dark"] .day-button:disabled { border-color: transparent; background: var(--wash); }
+:root[data-theme="dark"] .sidebar { border-right-color: transparent; border-top-color: transparent; }

@@ -58,10 +58,10 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #1e1e1e;
-  --surface: #252526;
+  --surface: #282829;
   --side: #181818;
   --raised: #2d2d2d;
-  --field: transparent;
+  --field: #363637;
   --top: #2d2d2d;
   --ink: #d4d4d4;
   --soft: #a6a6a6;
