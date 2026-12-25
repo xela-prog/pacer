@@ -14,7 +14,7 @@ export function DayMenu({ spot, onBlock, onTest, onClose }) {
       <div class="options day-menu">
         <small>${longDay(spot.date)} · ${clock(spot.start)}</small>
         <button type="button" role="menuitem" data-start="" onClick=${pick(onBlock)}>Add to schedule</button>
-        <button type="button" role="menuitem" onClick=${pick(onTest)}>Add a test or exam</button>
+        <button type="button" role="menuitem" onClick=${pick(onTest)}>Add a test or quiz</button>
       </div>
     <//>`;
 }

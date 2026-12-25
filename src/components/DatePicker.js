@@ -33,7 +33,7 @@ export function DatePicker({ value, onChange, ...rest }) {
 
   return html`
     <button type="button" class="control" ref=${anchor} aria-haspopup="dialog" aria-expanded=${open} ...${rest} onClick=${show}>
-      <span class="grow">${value ? longDay(value) : 'Choose a date'}</span><${Icon} name="calendar" size=${18} />
+      <span class="grow">${value ? longDay(value) : 'Choose a date'}</span><${Icon} name="calendar" />
     </button>
     ${open && html`
       <${Popover} anchor=${anchor} onClose=${() => setOpen(false)} role="dialog" aria-label="Choose a date">

@@ -44,7 +44,7 @@ export function DaysOff({ data, week, change }) {
   }
 
   return html`
-    <${Panel} title="Days off" note="No studying on these days, up to 3" className="days-off">
+    <${Panel} title="Days off" note="No studying on these days" className="days-off">
       ${open !== null && html`<div class="scrim" onClick=${() => setOpen(null)}></div>`}
       <div class="day-buttons">
         ${DAY_NAMES.map((name, weekday) => {

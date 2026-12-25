@@ -11,7 +11,7 @@ export function PasswordField({ id, label, note, onChange, ...rest }) {
         <input id=${id} ...${rest} type=${shown ? 'text' : 'password'} autocapitalize="off" spellcheck="false"
           onInput=${event => onChange(event.target.value)} />
         <button type="button" class="reveal" aria-label=${shown ? 'Hide password' : 'Show password'} aria-pressed=${shown}
-          onClick=${() => setShown(!shown)}><${Icon} name=${shown ? 'hide' : 'show'} size=${18} /></button>
+          onClick=${() => setShown(!shown)}><${Icon} name=${shown ? 'hide' : 'show'} /></button>
       </div>
       ${note}
     </div>`;

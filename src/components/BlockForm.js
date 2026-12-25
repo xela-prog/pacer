@@ -48,9 +48,9 @@ export function BlockForm({ initial, data, onSave, onRemove, onClose }) {
     onClose();
   }
 
-  const noun = isTest ? 'test or exam' : 'schedule block';
+  const noun = isTest ? 'test or quiz' : 'schedule block';
   return html`
-    <${Modal} title=${editing ? `Edit ${noun}` : isTest ? 'Add a test or exam' : 'Add to your week'} onClose=${onClose}>
+    <${Modal} title=${editing ? `Edit ${noun}` : isTest ? 'Add a test or quiz' : 'Add to your week'} onClose=${onClose}>
       <form onSubmit=${save} noValidate>
         <${Segmented} label="Type" choices=${isTest ? TEST_KINDS : WEEKLY_KINDS} value=${form.kind} onPick=${set('kind')} />
         <small class="error line">${errors.kind || ''}</small>

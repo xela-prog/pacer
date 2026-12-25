@@ -93,7 +93,7 @@ export function Dashboard({ data, plan, change, studying, addTest }) {
     </header>
     ${notice && html`<${Notice} ...${notice} />`}
     ${!data.courses.length ? html`<p class="note">Your planner is empty. <a href="#courses">Add a course</a> to get a plan.</p>`
-      : !upcoming.length && html`<p class="note">Add a test or exam on the <a href="#calendar">calendar</a> to get study sessions.</p>`}
+      : !upcoming.length && html`<p class="note">Add a test or quiz on the <a href="#calendar">calendar</a> to get study sessions.</p>`}
     <${Panel} className="week-panel">
       <${WeekNav} week=${week} setWeek=${setWeek} currentLabel="This week" />
       <div class="week">

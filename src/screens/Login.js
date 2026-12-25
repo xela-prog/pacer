@@ -29,7 +29,7 @@ export function Login({ goSignup, goForgot }) {
   }
 
   return html`
-    <${AuthLayout} title="Stop cramming." subtitle="Log in to your Pacer account">
+    <${AuthLayout} title="Stop cramming" subtitle="Log in to your Pacer account">
       <form onSubmit=${submit} noValidate>
         <${Field} label="Email" type="email" autocomplete="email" value=${email} error=${errors.email} onChange=${value => { setEmail(value); setErrors({}); }} />
         ${askPassword && html`

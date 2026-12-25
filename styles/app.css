@@ -300,3 +300,13 @@ button:not(:disabled):active, .button:active, .sidebar a:active { scale: 0.96; }
 :root:root .sidebar { border-right-color: transparent; border-top-color: transparent; }
 :root:not([data-theme="dark"]) .page-head :is(.button.secondary, .week-nav .icon-button) { background: var(--surface); }
 :root[data-theme="dark"] .toast button { border-color: transparent; }
+
+/* corners inside a padded box are smaller than the box's own */
+.segmented button, .segmented::before { border-radius: 6px; }
+.account-menu button { border-radius: 4px; }
+@media (max-width: 720px) {
+  .week-panel .week-nav { width: 100%; }
+  .week-panel .week-title { flex: 1; }
+  .account-trigger .avatar { margin: -2px 0; }
+}
+@media (max-width: 720px) { .sidebar .account-trigger.account-trigger { gap: 4px; } .account-trigger .avatar { margin: -2px 0; } .account-trigger .phone-only { line-height: normal; } }

@@ -29,7 +29,7 @@ export function Calendar({ data, plan, change, opening, onOpened }) {
   const newTest = () => setForm({ ...EMPTY, kind: 'quiz', date: addDays(today(), 7), start: 10, end: 12 });
   const newBlock = () => setForm({ ...EMPTY, kind: 'class', weekday: weekdayOf(today()), start: 9, end: 11 });
 
-  // the dashboard's "Add a test or exam" button lands here
+  // the dashboard's "Add a test or quiz" button lands here
   useEffect(() => {
     if (!opening) return;
     newTest();
@@ -77,7 +77,7 @@ export function Calendar({ data, plan, change, opening, onOpened }) {
       <${WeekNav} week=${week} setWeek=${setWeek} />
       <div class="head-actions">
         <${Button} secondary small onClick=${newBlock}>Add to schedule<//>
-        <${Button} small onClick=${newTest}>Add a test or exam<//>
+        <${Button} small onClick=${newTest}>Add a test or quiz<//>
       </div>
     </header>
     <div class="calendar-layout">

@@ -27,6 +27,6 @@ export function EditableName({ value, maxlength, onRename }) {
     ? html`<input class="rename" ref=${input} aria-label=${`New name for ${value}`} maxlength=${maxlength} value=${draft}
         onInput=${event => setDraft(event.target.value)} onKeyDown=${onKeyDown} onBlur=${() => finish(true)} />`
     : html`<button type="button" class="name-button" aria-label=${`Rename ${value}`} onClick=${start}>
-        <span>${value}</span><${Icon} name="edit" size=${14} />
+        <span>${value}</span><${Icon} name="edit" />
       </button>`;
 }

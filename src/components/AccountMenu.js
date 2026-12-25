@@ -22,9 +22,9 @@ export function AccountMenu({ username, email, logOut, openSettings }) {
         <${Grow} class="account-menu" role="menu" aria-label="Account">
           <div class="account-who"><span class="avatar large">${initial}</span><div><strong>${username}</strong><small>${email}</small></div></div>
           <hr />
-          <button type="button" role="menuitem" onClick=${() => { setOpen(false); openSettings('study'); }}><${Icon} name="settings" size=${18} />Settings</button>
-          <button type="button" role="menuitemcheckbox" aria-checked=${dark} onClick=${flipTheme}><${Icon} name=${dark ? 'sun' : 'moon'} size=${18} />${dark ? 'Light mode' : 'Dark mode'}</button>
-          <button type="button" role="menuitem" onClick=${() => { setOpen(false); openLegal(); }}><${Icon} name="shield" size=${18} />Terms and privacy</button>
+          <button type="button" role="menuitem" onClick=${() => { setOpen(false); openSettings('study'); }}><${Icon} name="settings" />Settings</button>
+          <button type="button" role="menuitemcheckbox" aria-checked=${dark} onClick=${flipTheme}><${Icon} name=${dark ? 'sun' : 'moon'} />${dark ? 'Light mode' : 'Dark mode'}</button>
+          <button type="button" role="menuitem" onClick=${() => { setOpen(false); openLegal(); }}><${Icon} name="shield" />Terms and privacy</button>
           <hr />
           <${HoldButton} role="menuitem" label="Hold to log out" holding="Keep holding…" onDone=${logOut} />
         <//>`}

@@ -54,7 +54,7 @@ export function Signup({ goLogin }) {
     <//>`;
 
   if (step === 1) return html`
-    <${AuthLayout} key="one" title="Stop cramming." subtitle="Create your Pacer account" step=${1}>
+    <${AuthLayout} key="one" title="Stop cramming" subtitle="Create your Pacer account" step=${1}>
       <form onSubmit=${next} noValidate>
         <${Field} label="Email" type="email" autocomplete="email" value=${form.email} error=${errors.email} onChange=${set('email')} />
         <${Button} type="submit">Continue<//>
